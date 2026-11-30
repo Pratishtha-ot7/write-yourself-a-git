@@ -96,6 +96,23 @@ def tool_version(name, args):
     }
 
 
+def sanitize(value):
+    if isinstance(value, str):
+        value = value.replace(str(ROOT), "$REPO")
+        for temp_root in sorted(
+            {tempfile.gettempdir(), str(Path(tempfile.gettempdir()).resolve())},
+            key=len,
+            reverse=True,
+        ):
+            value = value.replace(temp_root, "$TMP")
+        return value
+    if isinstance(value, list):
+        return [sanitize(item) for item in value]
+    if isinstance(value, dict):
+        return {key: sanitize(item) for key, item in value.items()}
+    return value
+
+
 def main():
     if GIT is None:
         raise SystemExit("Git is required for the R21-T035 checks")
@@ -324,7 +341,7 @@ def main():
             }
 
     (EVIDENCE / "tool-versions.json").write_text(
-        json.dumps(versions, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sanitize(versions), indent=2) + "\n", encoding="utf-8"
     )
 
     result = {
@@ -342,7 +359,7 @@ def main():
     if result["assertion_counts"]["total"] == 0:
         result["passed"] = False
     (EVIDENCE / "results.json").write_text(
-        json.dumps(result, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sanitize(result), indent=2) + "\n", encoding="utf-8"
     )
 
     for case in CASES:
