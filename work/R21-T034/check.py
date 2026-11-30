@@ -2,6 +2,7 @@
 """Run native tests and record ls-files/path-quoting checks for R21-T034."""
 
 import json
+import getpass
 import os
 from pathlib import Path
 import shutil
@@ -89,6 +90,25 @@ def parse_git_index(output):
     return entries
 
 
+def sanitize(value):
+    if isinstance(value, str):
+        value = value.replace(str(ROOT), "$REPO").replace(
+            getpass.getuser(), "$USER"
+        )
+        for temp_root in sorted(
+            {tempfile.gettempdir(), str(Path(tempfile.gettempdir()).resolve())},
+            key=len,
+            reverse=True,
+        ):
+            value = value.replace(temp_root, "$TMP")
+        return value
+    if isinstance(value, list):
+        return [sanitize(item) for item in value]
+    if isinstance(value, dict):
+        return {key: sanitize(item) for key, item in value.items()}
+    return value
+
+
 def main():
     EVIDENCE.mkdir(parents=True, exist_ok=True)
     inputs = {
@@ -126,7 +146,7 @@ def main():
         "emacs": tool_version("emacs", ["--version"]),
     }
     (EVIDENCE / "tool-versions.json").write_text(
-        json.dumps(versions, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sanitize(versions), indent=2) + "\n", encoding="utf-8"
     )
 
     native_test_names = []
@@ -381,7 +401,7 @@ def main():
         },
     }
     (EVIDENCE / "results.json").write_text(
-        json.dumps(result_data, indent=2) + "\n", encoding="utf-8"
+        json.dumps(sanitize(result_data), indent=2) + "\n", encoding="utf-8"
     )
 
     for case in CASES:
