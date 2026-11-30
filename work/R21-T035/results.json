@@ -1,0 +1,560 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "name": "make program succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "make test succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "native test cases executed",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "identity success case executed",
+      "passed": true,
+      "edge_state": false,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "missing-email edge case executed",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "missing-user-section edge case executed",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "external command stubs were not invoked",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "zero-case run rejected by assertion guard",
+      "passed": true,
+      "edge_state": true,
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "wyag initializes temp repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git initializes comparison repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git stages initial files in Wyag repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git stages initial files in comparison repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "wyag commit with configured identity succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git comparison commit succeeds",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "commit objects match after timestamp normalization",
+      "passed": true,
+      "edge_state": false,
+      "expected": "tree c3432ba197504ac275f67411b1956e3bd3891829\nauthor wyag identity test <wyag-identity@example.com>\ncommitter wyag identity test <wyag-identity@example.com>\n\nR21-T035 initial\n",
+      "actual": "tree c3432ba197504ac275f67411b1956e3bd3891829\nauthor wyag identity test <wyag-identity@example.com>\ncommitter wyag identity test <wyag-identity@example.com>\n\nR21-T035 initial\n"
+    },
+    {
+      "name": "baseline index entries match Git",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": [
+          "100644",
+          "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      },
+      "actual": {
+        "notes.txt": [
+          "100644",
+          "4a58007052a65fbc2fc3f910f2855f45a4058e74",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "Git stages notes change in Wyag repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "Git stages notes change in comparison repository",
+      "passed": true,
+      "edge_state": false,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "staged index entries match Git",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      },
+      "actual": {
+        "notes.txt": [
+          "100644",
+          "cf48de137b40d007a3ca7d6f5ed070ef2657e8d7",
+          "0"
+        ],
+        "second file.txt": [
+          "100644",
+          "90be1f3056c4f471f977a28497b8d4b392c55a02",
+          "0"
+        ]
+      }
+    },
+    {
+      "name": "staged and unstaged states match Git",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      },
+      "actual": {
+        "notes.txt": "M ",
+        "second file.txt": " M"
+      }
+    },
+    {
+      "name": "refs unchanged by staging",
+      "passed": true,
+      "edge_state": false,
+      "expected": {
+        "wyag": "be4898856acaa0d2a8e8714981a9c0a0c8d79e9a",
+        "git": "a0070e43ea209e1d4f7b0d1713fd6e895a7e9253"
+      },
+      "actual": {
+        "wyag": "be4898856acaa0d2a8e8714981a9c0a0c8d79e9a",
+        "git": "a0070e43ea209e1d4f7b0d1713fd6e895a7e9253"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "make",
+        "program"
+      ],
+      "cwd": "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git",
+      "exit_status": 0,
+      "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\n",
+      "stderr": "Unable to read file \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\n"
+    },
+    {
+      "argv": [
+        "make",
+        "test"
+      ],
+      "cwd": "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git",
+      "exit_status": 0,
+      "stdout": "emacs --batch write-yourself-a-git.org -f org-babel-tangle\n./wyag-tests.sh\n19 ./wyag-tests.sh working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.sKfGvY\n21 ./wyag-tests.sh Create repos\n25 ./wyag-tests.sh status\n32 ./wyag-tests.sh hash-object\n38 ./wyag-tests.sh hash-object -w\n47 ./wyag-tests.sh cat-file\n55 ./wyag-tests.sh cat-file with long hash\n63 ./wyag-tests.sh Create commit (git only, nothing is tested)\n87 ./wyag-tests.sh cat-file on commit object without indirection\n95 ./wyag-tests.sh cat-file on tree object redirected from commit\n103 ./wyag-tests.sh Add some directories and commits (git only, nothing is tested)\n132 ./wyag-tests.sh ls-tree\n140 ./wyag-tests.sh checkout\n151 ./wyag-tests.sh rev-parse\n164 ./wyag-tests.sh ls-files\n172 ./wyag-tests.sh gitconfig user identity\nPASS: configured identity expected='wyag identity test <wyag-identity@example.com>' actual='wyag identity test <wyag-identity@example.com>'\nPASS: missing email expected=None actual=None\nPASS: missing user section expected=None actual=None\nPASS: stubbed git and git-config commands were not invoked\n244 ./wyag-tests.sh gitignore\n265 ./wyag-tests.sh THIS WAS A TRIUMPH\n266 ./wyag-tests.sh I'M MAKING A NOTE HERE\n267 ./wyag-tests.sh HUGE SUCCESS\n",
+      "stderr": "Unable to read file \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nUnable to read file \"/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/lib/org-html-themes/org/theme-readtheorg-local.setup\"\nCould not read \u2018org-id-locations\u2019 from ~/.emacs.d/.org-id-locations, setting it to nil\nCan\u2019t guess python-indent-offset, using defaults: 4\nCan\u2019t guess python-indent-offset, using defaults: 4\nTangled 93 code blocks from write-yourself-a-git.org\nhint: Using 'master' as the name for the initial branch. This default branch name\nhint: will change to \"main\" in Git 3.0. To configure the initial branch name\nhint: to use in all of your new repositories, which will suppress this warning,\nhint: call:\nhint:\nhint: \tgit config --global init.defaultBranch <name>\nhint:\nhint: Names commonly chosen instead of 'master' are 'main', 'trunk' and\nhint: 'development'. The just-created branch can be renamed via this command:\nhint:\nhint: \tgit branch -m <name>\nhint:\nhint: Disable this message with \"git config set advice.defaultBranchName false\"\nUpdated 3 paths from the index\n"
+    },
+    {
+      "argv": [
+        "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/wyag",
+        "init",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "init",
+        "--quiet"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "config",
+        "user.name",
+        "wyag identity test"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "config",
+        "user.email",
+        "wyag-identity@example.com"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "add",
+        "--",
+        "notes.txt",
+        "second file.txt"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "add",
+        "--",
+        "notes.txt",
+        "second file.txt"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/pratishthasingh/Downloads/s&ai/write-yourself-a-git/wyag",
+        "commit",
+        "-m",
+        "R21-T035 initial"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "commit",
+        "--quiet",
+        "--no-gpg-sign",
+        "-m",
+        "R21-T035 initial"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "cat-file",
+        "-p",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "tree c3432ba197504ac275f67411b1956e3bd3891829\nauthor wyag identity test <wyag-identity@example.com> 1796023356 +0530\ncommitter wyag identity test <wyag-identity@example.com> 1796023356 +0530\n\nR21-T035 initial\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "cat-file",
+        "-p",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "tree c3432ba197504ac275f67411b1956e3bd3891829\nauthor wyag identity test <wyag-identity@example.com> 1262300523 +0100\ncommitter wyag identity test <wyag-identity@example.com> 1262300523 +0100\n\nR21-T035 initial\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "100644 4a58007052a65fbc2fc3f910f2855f45a4058e74 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "be4898856acaa0d2a8e8714981a9c0a0c8d79e9a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "a0070e43ea209e1d4f7b0d1713fd6e895a7e9253\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "add",
+        "--",
+        "notes.txt"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "add",
+        "--",
+        "notes.txt"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "ls-files",
+        "--stage",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "100644 cf48de137b40d007a3ca7d6f5ed070ef2657e8d7 0\tnotes.txt\u0000100644 90be1f3056c4f471f977a28497b8d4b392c55a02 0\tsecond file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "M  notes.txt\u0000 M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "status",
+        "--porcelain=v1",
+        "-z"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "M  notes.txt\u0000 M second file.txt\u0000",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/wyag-repo",
+      "exit_status": 0,
+      "stdout": "be4898856acaa0d2a8e8714981a9c0a0c8d79e9a\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "-C",
+        "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/R21-T035-repos-d8j2s7g3/git-repo",
+      "exit_status": 0,
+      "stdout": "a0070e43ea209e1d4f7b0d1713fd6e895a7e9253\n",
+      "stderr": ""
+    }
+  ],
+  "native_test_names": [
+    "working on /var/folders/cs/g2hwmxrn54b227bdqfp614180000gn/T/wyag-tests.sKfGvY",
+    "Create repos",
+    "status",
+    "hash-object",
+    "hash-object -w",
+    "cat-file",
+    "cat-file with long hash",
+    "Create commit (git only, nothing is tested)",
+    "cat-file on commit object without indirection",
+    "cat-file on tree object redirected from commit",
+    "Add some directories and commits (git only, nothing is tested)",
+    "ls-tree",
+    "checkout",
+    "rev-parse",
+    "ls-files",
+    "gitconfig user identity",
+    "gitignore",
+    "THIS WAS A TRIUMPH",
+    "I'M MAKING A NOTE HERE",
+    "HUGE SUCCESS"
+  ],
+  "assertion_counts": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "edge_states": 4
+  }
+}
